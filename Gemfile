@@ -60,6 +60,9 @@ group :development, :test do
 
   # RSpec test framework (replaces the default Minitest)
   gem "rspec-rails"
+
+  # HTTP stubbing for specs that use the http gem
+  gem "webmock"
 end
 
 group :development do
