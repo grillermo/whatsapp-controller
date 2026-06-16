@@ -1,0 +1,50 @@
+<div class="schedule"
+     data-controller="schedule"
+     data-schedule-search-url-value="<%= schedule_search_path %>"
+     data-schedule-create-url-value="<%= schedule_path %>"
+     data-schedule-csrf-value="<%= form_authenticity_token %>">
+
+  <h1>Schedule a WhatsApp Message</h1>
+
+  <% if @saved_contacts.any? %>
+    <section class="schedule__saved">
+      <label for="saved_contact">Previously used contacts</label>
+      <select id="saved_contact" data-schedule-target="saved" data-action="change->schedule#pickSaved">
+        <option value="">— choose a saved contact —</option>
+        <% @saved_contacts.each do |c| %>
+          <option value="<%= { jid: c.jid, name: c.name, phone: c.phone }.to_json %>"><%= c.label %></option>
+        <% end %>
+      </select>
+      <p class="schedule__or">…or search for a new contact below.</p>
+    </section>
+  <% end %>
+
+  <section class="schedule__search">
+    <label for="contact_query">Search by name</label>
+    <div class="schedule__search-row">
+      <input id="contact_query" type="text" data-schedule-target="query" placeholder="e.g. Mom">
+      <button type="button" data-action="schedule#search">Search</button>
+    </div>
+    <select data-schedule-target="results" data-action="change->schedule#pickResult" hidden>
+      <option value="">— select a contact —</option>
+    </select>
+    <p data-schedule-target="searchError" class="schedule__error" hidden></p>
+  </section>
+
+  <section class="schedule__compose">
+    <label for="schedule_message">Message</label>
+    <textarea id="schedule_message" data-schedule-target="message" rows="4"
+              placeholder="Type your message…"></textarea>
+
+    <label for="schedule_send_at">Send at <span class="schedule__hint">(leave blank to send as soon as possible)</span></label>
+    <input id="schedule_send_at" type="datetime-local" data-schedule-target="sendAt">
+  </section>
+
+  <button type="button" data-action="schedule#submit" data-schedule-target="submit"
+          class="schedule__submit">
+    Schedule message
+  </button>
+
+  <p data-schedule-target="success" class="schedule__success" hidden></p>
+  <p data-schedule-target="error"   class="schedule__error"   hidden></p>
+</div>
