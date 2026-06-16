@@ -10,7 +10,7 @@ RSpec.describe "Health", type: :request do
   end
 
   it "returns 503 when DB check raises" do
-    allow(ActiveRecord::Base.connection).to receive(:active?).and_raise(StandardError, "pg gone")
+    allow(ActiveRecord::Base.connection).to receive(:execute).and_raise(StandardError, "pg gone")
     get "/health"
     expect(response).to have_http_status(:service_unavailable)
     expect(JSON.parse(response.body)["status"]).to eq("degraded")

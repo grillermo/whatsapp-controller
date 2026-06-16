@@ -13,8 +13,7 @@ class HealthController < ApplicationController
   private
 
   def db_ok?
-    ActiveRecord::Base.connection.active? &&
-      ActiveRecord::Base.connection.execute("SELECT 1") && true
+    ActiveRecord::Base.connection.execute("SELECT 1") && true
   rescue StandardError
     false
   end
