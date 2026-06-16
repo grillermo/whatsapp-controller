@@ -15,8 +15,8 @@ class BridgeClient
     parse(res)
   end
 
-  def search_contacts(name:)
-    res = http.get("#{@base_url}/contacts/search", params: { name: })
+  def search_contacts(query:)
+    res = http.get("#{@base_url}/contacts/search", params: { query: })
     raise Error, "bridge /contacts/search returned #{res.status}" unless res.status.success?
     parse(res)
   end

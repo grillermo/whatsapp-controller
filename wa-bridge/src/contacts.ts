@@ -31,9 +31,9 @@ export function upsertContacts(db: Database.Database, contacts: WAContact[]): vo
   tx(contacts);
 }
 
-export function searchContacts(db: Database.Database, name: string): ContactRow[] {
-  const like = `%${name.toLowerCase()}%`;
+export function searchContacts(db: Database.Database, query: string): ContactRow[] {
+  const like = `%${query.toLowerCase()}%`;
   return db.prepare(
-    "SELECT jid, name, notify FROM contacts WHERE LOWER(name) LIKE ? OR LOWER(notify) LIKE ?"
-  ).all(like, like) as ContactRow[];
+    "SELECT jid, name, notify FROM contacts WHERE LOWER(name) LIKE ? OR LOWER(notify) LIKE ? OR LOWER(jid) LIKE ?"
+  ).all(like, like, like) as ContactRow[];
 }

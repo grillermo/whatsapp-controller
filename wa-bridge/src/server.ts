@@ -56,12 +56,12 @@ export function buildServer() {
   });
 
   app.get("/contacts/search", (req: Request, res: Response) => {
-    const name = req.query.name as string | undefined;
-    if (!name) {
-      res.status(400).json({ error: "name query parameter is required" });
+    const query = req.query.query as string | undefined;
+    if (!query) {
+      res.status(400).json({ error: "query parameter is required" });
       return;
     }
-    res.json(searchContacts(db, name));
+    res.json(searchContacts(db, query));
   });
 
   app.get("/contacts/avatar", async (req: Request, res: Response) => {

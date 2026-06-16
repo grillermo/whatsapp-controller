@@ -2,6 +2,7 @@ import {
   makeWASocket,
   DisconnectReason,
   fetchLatestBaileysVersion,
+  Browsers,
   type WASocket,
 } from "@whiskeysockets/baileys";
 import { Boom } from "@hapi/boom";
@@ -27,6 +28,8 @@ export async function startSocket(): Promise<void> {
     auth: state,
     logger: pino({ level: "warn" }),
     printQRInTerminal: false,
+    browser: Browsers.macOS("Desktop"),
+    syncFullHistory: true,
   });
 
   sock.ev.on("creds.update", saveCreds);
@@ -56,15 +59,18 @@ export async function startSocket(): Promise<void> {
     }
   });
 
-  sock.ev.on("messaging-history.set", ({ contacts }) => {
+  sock.ev.on("messaging-history.set", ({ contacts, chats, isLatest, progress, syncType }) => {
+    console.log(`📒  messaging-history.set: ${contacts?.length ?? 0} contacts, ${chats?.length ?? 0} chats (syncType=${syncType}, isLatest=${isLatest}, progress=${progress})`);
     if (contacts?.length) upsertContacts(db, contacts as WAContact[]);
   });
 
   sock.ev.on("contacts.upsert", (contacts) => {
+    console.log(`👤  contacts.upsert: ${contacts.length}`);
     upsertContacts(db, contacts as WAContact[]);
   });
 
   sock.ev.on("contacts.update", (contacts) => {
+    console.log(`✏️  contacts.update: ${contacts.length}`);
     upsertContacts(db, contacts as WAContact[]);
   });
 }

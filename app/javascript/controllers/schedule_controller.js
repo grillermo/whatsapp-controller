@@ -19,10 +19,10 @@ export default class extends Controller {
 
   async search() {
     this.hide(this.searchErrorTarget)
-    const name = this.queryTarget.value.trim()
-    if (!name) return
+    const query = this.queryTarget.value.trim().replace(/[\u200B-\u200F\u202A-\u202E\u2028\u2029\uFEFF]/g, "")
+    if (!query) return
     try {
-      const res = await fetch(`${this.searchUrlValue}?name=${encodeURIComponent(name)}`, {
+      const res = await fetch(`${this.searchUrlValue}?query=${encodeURIComponent(query)}`, {
         headers: { "Accept": "application/json" }
       })
       const data = await res.json()

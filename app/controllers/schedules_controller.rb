@@ -4,7 +4,7 @@ class SchedulesController < ApplicationController
   end
 
   def search
-    contacts = BridgeClient.new.search_contacts(name: params[:name].to_s).map do |c|
+    contacts = BridgeClient.new.search_contacts(query: params[:query].to_s).map do |c|
       phone = c["jid"].to_s.split("@").first
       full_name = c["name"].presence || c["notify"].presence || phone
       { jid: c["jid"], name: full_name, phone:, label: "#{full_name} - #{phone}" }
