@@ -10,9 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_16_171031) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_16_171329) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "saved_contacts", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "jid", null: false
+    t.string "name"
+    t.string "phone", null: false
+    t.datetime "updated_at", null: false
+    t.index ["jid"], name: "index_saved_contacts_on_jid", unique: true
+  end
 
   create_table "scheduled_messages", force: :cascade do |t|
     t.datetime "created_at", null: false
