@@ -19,16 +19,16 @@ tmux new-session -d -s "$SESSION" -n main
 tmux split-window -v -t "$SESSION"
 tmux split-window -h -t "$SESSION:main.1"
 
-# Pane 0: Rails server
-tmux send-keys -t "$SESSION:main.0" \
+# Pane 1: Rails server
+tmux send-keys -t "$SESSION:main.1" \
   "bundle exec rails s -p ${RAILS_PORT:-3000} -b 0.0.0.0" C-m
 
-# Pane 1: Solid Queue worker
-tmux send-keys -t "$SESSION:main.1" \
+# Pane 2: Solid Queue worker
+tmux send-keys -t "$SESSION:main.2" \
   "RAILS_LOG_TO_STDOUT=1 bundle exec rake solid_queue:start" C-m
 
-# Pane 2: Node WhatsApp bridge
-tmux send-keys -t "$SESSION:main.2" \
+# Pane 3: Node WhatsApp bridge
+tmux send-keys -t "$SESSION:main.3" \
   "cd wa-bridge && npm start" C-m
 
 tmux attach -t "$SESSION"
