@@ -10,9 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_16_170929) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_16_171031) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "scheduled_messages", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "last_error"
+    t.text "message", null: false
+    t.string "phone", null: false
+    t.datetime "send_at", null: false
+    t.datetime "sent_at"
+    t.string "status", default: "pending", null: false
+    t.datetime "updated_at", null: false
+    t.index ["status", "send_at"], name: "index_scheduled_messages_on_status_and_send_at"
+  end
 
   create_table "solid_cache_entries", force: :cascade do |t|
     t.integer "byte_size", null: false
