@@ -1,0 +1,34 @@
+#!/bin/bash
+set -euo pipefail
+
+# Load environment variables from .env if present
+set -a
+[ -f .env ] && . .env
+set +a
+
+SESSION="whatsapp-controller"
+
+# Kill existing session to start fresh
+tmux kill-session -t "$SESSION" 2>/dev/null || true
+
+# Create session: main window with three panes
+#   Pane 0 (top)          — Rails web server
+#   Pane 1 (bottom left)  — Solid Queue worker
+#   Pane 2 (bottom right) — Node WhatsApp bridge
+tmux new-session -d -s "$SESSION" -n main
+tmux split-window -v -t "$SESSION"
+tmux split-window -h -t "$SESSION:main.1"
+
+# Pane 0: Rails server
+tmux send-keys -t "$SESSION:main.0" \
+  "bundle exec rails s -p ${RAILS_PORT:-3000} -b 0.0.0.0" C-m
+
+# Pane 1: Solid Queue worker
+tmux send-keys -t "$SESSION:main.1" \
+  "RAILS_LOG_TO_STDOUT=1 bundle exec rake solid_queue:start" C-m
+
+# Pane 2: Node WhatsApp bridge
+tmux send-keys -t "$SESSION:main.2" \
+  "cd wa-bridge && npm start" C-m
+
+tmux attach -t "$SESSION"
